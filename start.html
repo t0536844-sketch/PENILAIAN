@@ -1,0 +1,2362 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Penilaian Pelaksanaan Pekerjaan Tenaga Umum - RSUD Kabupaten Mimika</title>
+    <style>
+        /* ==========================================================================
+           1. RESET & DESIGN TOKENS (100% SELF-CONTAINED - TANPA CDN EKSTERNAL)
+           ========================================================================== */
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-app: #f1f5f9;
+            --bg-surface: #ffffff;
+            --bg-subtle: #f8fafc;
+            --border-color: #cbd5e1;
+            --border-light: #e2e8f0;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --primary: #1d4ed8;
+            --primary-hover: #1e40af;
+            --indigo: #4338ca;
+            --indigo-hover: #3730a3;
+            --emerald: #059669;
+            --emerald-hover: #047857;
+            --rose: #e11d48;
+            --rose-hover: #be123c;
+            --radius-sm: 6px;
+            --radius-md: 10px;
+            --radius-lg: 14px;
+            --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+            --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+            --shadow-lg: 0 12px 28px rgba(15, 23, 42, 0.16);
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-app);
+            color: var(--text-main);
+            line-height: 1.45;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        button, input, textarea, select {
+            font-family: inherit;
+        }
+
+        /* ==========================================================================
+           2. TOP NAVIGATION BAR & TOOLBAR
+           ========================================================================== */
+        .app-header {
+            position: sticky;
+            top: 0;
+            z-index: 30;
+            background: var(--bg-surface);
+            border-bottom: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .header-inner {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 10px 16px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .brand-box {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .brand-title {
+            margin: 0;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text-main);
+            line-height: 1.25;
+        }
+
+        .brand-sub {
+            margin: 2px 0 0 0;
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .toolbar-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 7px 12px;
+            font-size: 12px;
+            font-weight: 600;
+            border-radius: var(--radius-sm);
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn svg {
+            width: 15px;
+            height: 15px;
+            flex-shrink: 0;
+        }
+
+        .btn-indigo {
+            background: var(--indigo);
+            color: #fff;
+        }
+        .btn-indigo:hover { background: var(--indigo-hover); }
+
+        .btn-indigo-soft {
+            background: #eef2ff;
+            color: var(--indigo);
+            border-color: #c7d2fe;
+        }
+        .btn-indigo-soft:hover { background: #e0e7ff; }
+
+        .btn-emerald {
+            background: var(--emerald);
+            color: #fff;
+        }
+        .btn-emerald:hover { background: var(--emerald-hover); }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #fff;
+            box-shadow: var(--shadow-sm);
+        }
+        .btn-primary:hover { background: var(--primary-hover); }
+
+        .btn-rose-soft {
+            background: #fff1f2;
+            color: var(--rose);
+            border-color: #fecdd3;
+        }
+        .btn-rose-soft:hover { background: #ffe4e6; }
+
+        .btn-neutral {
+            background: #f1f5f9;
+            color: #334155;
+            border-color: var(--border-color);
+        }
+        .btn-neutral:hover { background: #e2e8f0; }
+
+        /* Dropdown Export */
+        .dropdown-wrap {
+            position: relative;
+            display: inline-block;
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            right: 0;
+            top: calc(100% + 6px);
+            width: 255px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-lg);
+            padding: 6px 0;
+            z-index: 45;
+            display: none;
+        }
+
+        .dropdown-menu.open {
+            display: block;
+        }
+
+        .dropdown-item {
+            width: 100%;
+            text-align: left;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid var(--border-light);
+            padding: 9px 12px;
+            cursor: pointer;
+            display: flex;
+            align-items: flex-start;
+            gap: 9px;
+        }
+
+        .dropdown-item:last-child {
+            border-bottom: none;
+        }
+
+        .dropdown-item:hover {
+            background: var(--bg-subtle);
+        }
+
+        .badge-tag {
+            font-size: 10px;
+            font-weight: 700;
+            padding: 2px 5px;
+            border-radius: 4px;
+            margin-top: 2px;
+        }
+        .badge-json { background: #e0e7ff; color: #3730a3; }
+        .badge-html { background: #d1fae5; color: #065f46; }
+        .badge-word { background: #dbeafe; color: #1e40af; }
+        .badge-tpl  { background: #f1f5f9; color: #334155; }
+
+        .dd-title { font-size: 12px; font-weight: 600; color: var(--text-main); }
+        .dd-desc  { font-size: 10px; color: var(--text-muted); margin-top: 1px; }
+
+        /* Mobile Switcher Tabs */
+        .mobile-tabs {
+            display: flex;
+            border-top: 1px solid var(--border-light);
+            background: var(--bg-subtle);
+        }
+
+        .mobile-tab-btn {
+            flex: 1;
+            padding: 10px;
+            font-size: 12px;
+            font-weight: 700;
+            border: none;
+            border-bottom: 2px solid transparent;
+            background: transparent;
+            color: var(--text-muted);
+            cursor: pointer;
+        }
+
+        .mobile-tab-btn.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+            background: var(--bg-surface);
+        }
+
+        @media (min-width: 1024px) {
+            .mobile-tabs { display: none; }
+        }
+
+        /* ==========================================================================
+           3. WORKSPACE SPLIT LAYOUT (KIRI: EDITOR, KANAN: PREVIEW A4)
+           ========================================================================== */
+        .workspace {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        @media (min-width: 1024px) {
+            .workspace {
+                flex-direction: row;
+                align-items: flex-start;
+                padding: 20px;
+            }
+        }
+
+        .panel-editor {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        @media (min-width: 1024px) {
+            .panel-editor {
+                width: 44%;
+                position: sticky;
+                top: 72px;
+                max-height: calc(100vh - 92px);
+                overflow-y: auto;
+                padding-right: 4px;
+            }
+        }
+
+        .panel-preview {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        @media (min-width: 1024px) {
+            .panel-preview {
+                width: 56%;
+            }
+        }
+
+        .hidden-panel {
+            display: none !important;
+        }
+
+        /* Editor Cards & Inputs */
+        .card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 14px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--border-light);
+            padding-bottom: 8px;
+            margin-bottom: 12px;
+        }
+
+        .card-title {
+            margin: 0;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .status-bar {
+            background: #eef2ff;
+            border: 1px solid #c7d2fe;
+            border-radius: var(--radius-md);
+            padding: 10px 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 12px;
+            color: #1e1b4b;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--emerald);
+            display: inline-block;
+            flex-shrink: 0;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+
+        @media (min-width: 540px) {
+            .grid-2 { grid-template-columns: 1fr 1fr; }
+        }
+
+        .field-group {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .field-label {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 7px 10px;
+            font-size: 12.5px;
+            color: var(--text-main);
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            outline: none;
+            transition: border-color 0.15s, background-color 0.15s, box-shadow 0.15s;
+        }
+
+        .form-control:focus {
+            background: #fff;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+        }
+
+        .criterion-box {
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-sm);
+            padding: 10px;
+            margin-bottom: 8px;
+        }
+
+        .criterion-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .criterion-name {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .sebutan-pill {
+            font-size: 10.5px;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 99px;
+            background: #e2e8f0;
+            color: #475569;
+            white-space: nowrap;
+        }
+
+        .pill-amat-baik { background: #d1fae5; color: #065f46; }
+        .pill-baik      { background: #dbeafe; color: #1e40af; }
+        .pill-cukup     { background: #fef3c7; color: #92400e; }
+        .pill-sedang    { background: #ffedd5; color: #9a3412; }
+        .pill-kurang    { background: #ffe4e6; color: #9f1239; }
+
+        .criterion-inputs {
+            display: grid;
+            grid-template-columns: 95px 1fr;
+            gap: 8px;
+        }
+
+        .summary-banner {
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            border-radius: var(--radius-sm);
+            padding: 10px 12px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-top: 8px;
+            font-size: 12px;
+        }
+
+        .abs-grid {
+            display: grid;
+            grid-template-columns: 110px 1fr 1fr 1fr;
+            gap: 6px;
+            align-items: center;
+            margin-bottom: 6px;
+        }
+
+        @media (max-width: 480px) {
+            .abs-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        /* Diagnostic Banner */
+        .diag-banner {
+            background: #fff;
+            border: 1px solid #a7f3d0;
+            border-radius: var(--radius-md);
+            padding: 12px;
+            box-shadow: var(--shadow-sm);
+            display: none;
+        }
+        .diag-banner.show { display: block; }
+        .diag-banner.warn { border-color: #fcd34d; background: #fffbeb; }
+        .diag-banner.err  { border-color: #fda4af; background: #fff1f2; }
+
+        /* ==========================================================================
+           4. DOKUMEN A4 PREVIEW & PENGATURAN CETAK (@media print)
+           ========================================================================== */
+        .preview-hint {
+            width: 100%;
+            max-width: 210mm;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+
+        .preview-scroll-box {
+            width: 100%;
+            overflow-x: auto;
+            display: flex;
+            justify-content: center;
+            padding-bottom: 24px;
+        }
+
+        .a4-sheet {
+            width: 210mm;
+            min-height: 297mm;
+            background: #ffffff;
+            color: #000000;
+            padding: 10mm 14mm;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.14);
+            font-family: "Times New Roman", Times, serif;
+            font-size: 10pt;
+            line-height: 1.25;
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        /* Kop Surat Resmi */
+        .kop-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding-bottom: 5px;
+        }
+
+        .kop-logo {
+            width: 64px;
+            height: 76px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .kop-text {
+            flex: 1;
+            text-align: center;
+            font-family: Arial, Helvetica, sans-serif;
+            padding-right: 28px;
+        }
+
+        .kop-pemkab {
+            font-size: 13pt;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+            margin: 0;
+        }
+
+        .kop-rsud {
+            font-size: 15.5pt;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            margin: 1px 0;
+        }
+
+        .kop-addr {
+            font-size: 8.5pt;
+            margin: 1px 0;
+            color: #000;
+        }
+
+        .kop-line {
+            border-top: 2.5px solid #000;
+            border-bottom: 1px solid #000;
+            height: 2px;
+            margin: 3px 0 10px 0;
+        }
+
+        .doc-title-block {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .doc-title {
+            font-size: 10.5pt;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin: 0;
+        }
+
+        .doc-period {
+            font-size: 10pt;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin: 2px 0 0 0;
+        }
+
+        /* Identitas Pegawai */
+        .id-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 7px;
+            font-size: 9.8pt;
+        }
+
+        .id-table td {
+            padding: 1.5px 2px;
+            vertical-align: top;
+        }
+
+        /* Tabel Penilaian Utama */
+        .eval-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 9.5pt;
+            table-layout: fixed;
+        }
+
+        .eval-table th, .eval-table td {
+            border: 1px solid #000000;
+            padding: 3.5px 5px;
+            vertical-align: middle;
+            word-wrap: break-word;
+        }
+
+        .eval-table th {
+            text-align: center;
+            font-weight: 700;
+            background-color: #ffffff;
+            line-height: 1.15;
+        }
+
+        .text-center { text-align: center; }
+        .text-left   { text-align: left; }
+        .font-bold   { font-weight: 700; }
+
+        /* Catatan Kaki */
+        .catatan-box {
+            margin-top: 6px;
+            font-size: 8.5pt;
+            line-height: 1.25;
+        }
+
+        .catatan-table {
+            border-collapse: collapse;
+            margin-left: 14px;
+        }
+
+        .catatan-table td {
+            padding: 0.5px 4px;
+            vertical-align: top;
+        }
+
+        /* Overlays, Modals & Toast */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.55);
+            z-index: 60;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal-card {
+            background: #fff;
+            border-radius: var(--radius-md);
+            max-width: 480px;
+            width: 100%;
+            padding: 18px;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border-color);
+        }
+
+        .drag-drop-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 70;
+            background: rgba(30, 27, 75, 0.78);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            pointer-events: none;
+        }
+
+        .drag-drop-overlay.open {
+            display: flex;
+        }
+
+        .drag-box {
+            border: 3px dashed #ffffff;
+            border-radius: 18px;
+            padding: 36px 28px;
+            text-align: center;
+            color: #ffffff;
+            max-width: 420px;
+            background: rgba(15, 23, 42, 0.5);
+        }
+
+        .toast-box {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 80;
+            background: #0f172a;
+            color: #ffffff;
+            padding: 10px 16px;
+            border-radius: var(--radius-sm);
+            font-size: 12px;
+            font-weight: 500;
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            opacity: 0;
+            transform: translateY(16px);
+            pointer-events: none;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+
+        .toast-box.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ==========================================================================
+           5. PENGATURAN CETAK A4 BERSIH (@media print)
+           ========================================================================== */
+        @media print {
+            @page {
+                size: A4 portrait;
+                margin: 10mm;
+            }
+            html, body {
+                background: #ffffff !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .workspace {
+                display: block !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                max-width: 100% !important;
+            }
+            .panel-preview {
+                display: block !important;
+                width: 100% !important;
+            }
+            .preview-scroll-box {
+                display: block !important;
+                overflow: visible !important;
+                padding: 0 !important;
+            }
+            .a4-sheet {
+                width: 100% !important;
+                min-height: auto !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                box-shadow: none !important;
+                border: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ======================================================================
+         HEADER & TOOLBAR AKSI (NO-PRINT)
+         ====================================================================== -->
+    <header class="app-header no-print">
+        <div class="header-inner">
+            <div class="brand-box">
+                <div style="width: 34px; height: 40px; flex-shrink: 0;">
+                    <!-- Mini Emblem Kab. Mimika -->
+                    <svg viewBox="0 0 220 260" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <path d="M 42 12 L 178 12 L 204 42 L 204 156 C 204 206 164 234 110 250 C 56 234 16 206 16 156 L 16 42 Z" fill="#FFF200" stroke="#111111" stroke-width="6"/>
+                        <rect x="24" y="54" width="172" height="34" fill="#0095DA"/>
+                        <path d="M 24 88 L 62 66 L 110 56 L 158 66 L 196 88 Z" fill="#008C44"/>
+                        <path d="M 110 56 L 97 72 L 106 67 L 112 75 L 122 68 Z" fill="#FFFFFF"/>
+                        <path d="M 52 214 Q 110 242 168 214 L 162 197 Q 110 222 58 197 Z" fill="#E68A8C" stroke="#111111" stroke-width="3"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="brand-title">Form Penilaian Tenaga Umum — RSUD Kab. Mimika</h1>
+                    <p class="brand-sub">Editor Interaktif &amp; Cetakan Presisi A4 (Offline-Ready)</p>
+                </div>
+            </div>
+
+            <div class="toolbar-actions">
+                <!-- Tombol Import File -->
+                <label class="btn btn-indigo" title="Impor file .json, .html, .docx, .pdf, .doc, .csv, atau .txt">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
+                    </svg>
+                    <span>Import File</span>
+                    <input type="file" id="file-import-input" accept=".json,.html,.htm,.docx,.pdf,.doc,.csv,.txt" style="display:none" onchange="handleFileImport(event)">
+                </label>
+
+                <!-- Tombol Paste Teks -->
+                <button type="button" class="btn btn-indigo-soft" onclick="openPasteModal()" title="Tempel (Paste) teks yang disalin dari file PDF atau Word">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+                    </svg>
+                    <span>Paste Teks</span>
+                </button>
+
+                <!-- Dropdown Simpan / Export -->
+                <div class="dropdown-wrap" id="export-dropdown-wrap">
+                    <button type="button" class="btn btn-emerald" onclick="toggleExportDropdown()">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"/>
+                        </svg>
+                        <span>Simpan / Export</span>
+                        <svg viewBox="0 0 20 20" fill="currentColor" style="width:13px;height:13px;">
+                            <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/>
+                        </svg>
+                    </button>
+
+                    <div class="dropdown-menu" id="export-dropdown-menu">
+                        <button type="button" class="dropdown-item" onclick="exportDataJSON(); closeExportDropdown();">
+                            <span class="badge-tag badge-json">JSON</span>
+                            <div>
+                                <div class="dd-title">Simpan Data (.json)</div>
+                                <div class="dd-desc">File data ringan untuk diedit ulang kapan saja</div>
+                            </div>
+                        </button>
+                        <button type="button" class="dropdown-item" onclick="exportDocumentHTML(); closeExportDropdown();">
+                            <span class="badge-tag badge-html">HTML</span>
+                            <div>
+                                <div class="dd-title">Simpan Dokumen (.html)</div>
+                                <div class="dd-desc">Mandiri dengan data tertanam &amp; siap cetak</div>
+                            </div>
+                        </button>
+                        <button type="button" class="dropdown-item" onclick="exportDocumentWord(); closeExportDropdown();">
+                            <span class="badge-tag badge-word">WORD</span>
+                            <div>
+                                <div class="dd-title">Export ke Word (.doc)</div>
+                                <div class="dd-desc">Kompatibel Microsoft Word &amp; bisa diimpor lagi</div>
+                            </div>
+                        </button>
+                        <button type="button" class="dropdown-item" onclick="downloadTemplateJSON(); closeExportDropdown();">
+                            <span class="badge-tag badge-tpl">TPL</span>
+                            <div>
+                                <div class="dd-title">Unduh Template Import (.json)</div>
+                                <div class="dd-desc">Format kosong standar untuk pengisian data</div>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tombol Cetak A4 -->
+                <button type="button" class="btn btn-primary" onclick="window.print()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
+                    </svg>
+                    <span>Cetak / Print A4</span>
+                </button>
+
+                <!-- Tombol Reset -->
+                <button type="button" class="btn btn-rose-soft" onclick="openResetModal()" title="Kosongkan semua isian">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                    </svg>
+                    <span>Reset</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile / Tablet Tab Switcher -->
+        <div class="mobile-tabs">
+            <button type="button" id="tab-btn-input" class="mobile-tab-btn active" onclick="switchMobileTab('input')">
+                1. Form Input Data
+            </button>
+            <button type="button" id="tab-btn-preview" class="mobile-tab-btn" onclick="switchMobileTab('preview')">
+                2. Preview Dokumen A4
+            </button>
+        </div>
+    </header>
+
+    <!-- ======================================================================
+         DRAG & DROP OVERLAY
+         ====================================================================== -->
+    <div id="drag-overlay" class="drag-drop-overlay no-print">
+        <div class="drag-box">
+            <h3 style="margin:0 0 6px 0; font-size:18px;">Lepaskan File untuk Mengimpor</h3>
+            <p style="margin:0; font-size:12px; color:#c7d2fe;">
+                Mendukung format <strong>.json</strong>, <strong>.html</strong>, <strong>.docx</strong>, <strong>.pdf</strong>, <strong>.doc</strong>, <strong>.csv</strong>, dan <strong>.txt</strong>
+            </p>
+        </div>
+    </div>
+
+    <!-- ======================================================================
+         WORKSPACE UTAMA (KIRI: EDITOR, KANAN: PREVIEW KERTAS A4)
+         ====================================================================== -->
+    <main class="workspace">
+
+        <!-- PANEL KIRI: FORM EDITOR INTERAKTIF -->
+        <section id="panel-editor" class="panel-editor no-print">
+
+            <!-- Status Auto-Save & Tombol Muat Cepat -->
+            <div class="status-bar">
+                <div style="display:flex; align-items:center; gap:8px;">
+                    <span class="status-dot"></span>
+                    <span id="autosave-label" style="font-weight:600;">Draf tersimpan otomatis di browser</span>
+                </div>
+                <button type="button" onclick="triggerImportPicker()" style="background:none; border:none; color:var(--indigo); font-weight:700; font-size:11.5px; text-decoration:underline; cursor:pointer;">
+                    + Muat File
+                </button>
+            </div>
+
+            <!-- Banner Diagnostik Hasil Import -->
+            <div id="diag-banner" class="diag-banner">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:4px;">
+                    <div style="display:flex; align-items:center; gap:6px;">
+                        <span id="diag-badge" style="font-size:10px; font-weight:700; padding:2px 6px; border-radius:4px; background:#d1fae5; color:#065f46;">SIAP DIEDIT</span>
+                        <strong id="diag-title" style="font-size:12px; color:var(--text-main);">Hasil Import</strong>
+                    </div>
+                    <button type="button" onclick="closeDiagBanner()" style="background:none; border:none; color:var(--text-muted); font-weight:700; cursor:pointer;">✕</button>
+                </div>
+                <p id="diag-desc" style="margin:0; font-size:11.5px; color:var(--text-muted);"></p>
+                <div id="diag-list" style="margin-top:6px; padding:6px 8px; background:var(--bg-subtle); border:1px solid var(--border-light); border-radius:6px; font-size:11px; color:var(--text-main); display:none;"></div>
+            </div>
+
+            <!-- Bagian 1: Periode & Identitas Pegawai -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">1. Periode &amp; Identitas Pegawai</h2>
+                    <label style="font-size:11px; font-weight:600; color:var(--primary); cursor:pointer;">
+                        Ganti Logo Kop
+                        <input type="file" accept="image/*" style="display:none" onchange="handleLogoUpload(event)">
+                    </label>
+                </div>
+
+                <div class="field-group" style="margin-bottom:10px;">
+                    <label class="field-label" for="in-periode">Periode Penilaian</label>
+                    <input type="text" id="in-periode" class="form-control" value="PERIODE JANUARI 2025 s/d 31 DESEMBER 2025" oninput="syncForm()">
+                </div>
+
+                <div class="grid-2">
+                    <div class="field-group">
+                        <label class="field-label" for="in-nama">Nama yang di nilai</label>
+                        <input type="text" id="in-nama" class="form-control" placeholder="Contoh: Maria Magdalena, A.Md.Kep" oninput="syncForm()">
+                    </div>
+                    <div class="field-group">
+                        <label class="field-label" for="in-pendidikan">Pendidikan</label>
+                        <input type="text" id="in-pendidikan" class="form-control" placeholder="Contoh: D-III Keperawatan" oninput="syncForm()">
+                    </div>
+                    <div class="field-group">
+                        <label class="field-label" for="in-jabatan">Jabatan</label>
+                        <input type="text" id="in-jabatan" class="form-control" placeholder="Contoh: Perawat Pelaksana" oninput="syncForm()">
+                    </div>
+                    <div class="field-group">
+                        <label class="field-label" for="in-unit">Unit kerja</label>
+                        <input type="text" id="in-unit" class="form-control" placeholder="Contoh: Instalasi Rawat Inap" oninput="syncForm()">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bagian 2: Unsur yang Dinilai (Poin 1 s/d 10) -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">2. Unsur yang Dinilai (Nilai 0 – 100)</h2>
+                    <span style="font-size:11px; color:var(--text-muted);">Sebutan Otomatis</span>
+                </div>
+
+                <div id="criteria-editor-container"></div>
+
+                <div class="summary-banner">
+                    <div>
+                        <span style="color:var(--text-muted);">Jumlah Nilai:</span>
+                        <strong id="ui-total-angka" style="color:var(--primary); font-size:13px; margin-left:4px;">0</strong>
+                    </div>
+                    <div>
+                        <span style="color:var(--text-muted);">Rata-rata:</span>
+                        <strong id="ui-avg-angka" style="color:var(--primary); font-size:13px; margin-left:4px;">0</strong>
+                        <span id="ui-avg-sebutan" style="font-weight:700; color:var(--text-main); margin-left:4px;"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bagian 3: Jumlah Absensi (Poin 11) -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">3. Jumlah Absensi (Poin 11)</h2>
+                </div>
+
+                <div class="abs-grid">
+                    <span style="font-size:12px; font-weight:600;">a. Hadir</span>
+                    <input type="text" id="abs-hadir-angka" class="form-control" placeholder="Jumlah (hari)" oninput="syncForm()">
+                    <input type="text" id="abs-hadir-sebutan" class="form-control" placeholder="Sebutan" oninput="syncForm()">
+                    <input type="text" id="abs-hadir-ket" class="form-control" placeholder="Keterangan" oninput="syncForm()">
+                </div>
+                <div class="abs-grid">
+                    <span style="font-size:12px; font-weight:600;">b. Sakit</span>
+                    <input type="text" id="abs-sakit-angka" class="form-control" placeholder="Jumlah (hari)" oninput="syncForm()">
+                    <input type="text" id="abs-sakit-sebutan" class="form-control" placeholder="Sebutan" oninput="syncForm()">
+                    <input type="text" id="abs-sakit-ket" class="form-control" placeholder="Keterangan" oninput="syncForm()">
+                </div>
+                <div class="abs-grid">
+                    <span style="font-size:12px; font-weight:600;">c. Ijin</span>
+                    <input type="text" id="abs-ijin-angka" class="form-control" placeholder="Jumlah (hari)" oninput="syncForm()">
+                    <input type="text" id="abs-ijin-sebutan" class="form-control" placeholder="Sebutan" oninput="syncForm()">
+                    <input type="text" id="abs-ijin-ket" class="form-control" placeholder="Keterangan" oninput="syncForm()">
+                </div>
+                <div class="abs-grid" style="margin-bottom:0;">
+                    <span style="font-size:12px; font-weight:600;">d. Alpa</span>
+                    <input type="text" id="abs-alpa-angka" class="form-control" placeholder="Jumlah (hari)" oninput="syncForm()">
+                    <input type="text" id="abs-alpa-sebutan" class="form-control" placeholder="Sebutan" oninput="syncForm()">
+                    <input type="text" id="abs-alpa-ket" class="form-control" placeholder="Keterangan" oninput="syncForm()">
+                </div>
+            </div>
+
+            <!-- Bagian 4: Pejabat Penilai & Rekomendasi -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">4. Pengesahan &amp; Rekomendasi</h2>
+                </div>
+
+                <div class="grid-2" style="margin-bottom:10px;">
+                    <div class="field-group">
+                        <label class="field-label" for="in-penilai-nama">Nama Penilai</label>
+                        <input type="text" id="in-penilai-nama" class="form-control" placeholder="Nama lengkap penilai" oninput="syncForm()">
+                    </div>
+                    <div class="field-group">
+                        <label class="field-label" for="in-rek-penilai">Rekomendasi Penilai</label>
+                        <textarea id="in-rek-penilai" rows="2" class="form-control" placeholder="Catatan / rekomendasi penilai..." oninput="syncForm()"></textarea>
+                    </div>
+                </div>
+
+                <div class="grid-2">
+                    <div style="display:flex; flex-direction:column; gap:8px;">
+                        <div class="field-group">
+                            <label class="field-label" for="in-mengetahui-nama">Mengetahui (Kepala Instalasi / Ruangan / Pj)</label>
+                            <input type="text" id="in-mengetahui-nama" class="form-control" placeholder="Nama Kepala Instalasi / Ruangan" oninput="syncForm()">
+                        </div>
+                        <div class="field-group">
+                            <label class="field-label" for="in-mengetahui-nip">NIP Pejabat Mengetahui</label>
+                            <input type="text" id="in-mengetahui-nip" class="form-control" placeholder="Contoh: 19850412 201001 2 015" oninput="syncForm()">
+                        </div>
+                    </div>
+                    <div class="field-group">
+                        <label class="field-label" for="in-rek-mengetahui">Rekomendasi Kepala Instalasi / Ruangan / Pj</label>
+                        <textarea id="in-rek-mengetahui" rows="4" class="form-control" placeholder="Catatan / rekomendasi pejabat mengetahui..." oninput="syncForm()"></textarea>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PANEL KANAN: PREVIEW KERTAS A4 PRESISI -->
+        <section id="panel-preview" class="panel-preview">
+            <div class="preview-hint no-print">
+                <span>Pratinjau Dokumen Siap Cetak (A4 Portrait — 210mm &times; 297mm)</span>
+                <span>Skala 1:1</span>
+            </div>
+
+            <div class="preview-scroll-box">
+                <div id="a4-document" class="a4-sheet">
+
+                    <!-- KOP SURAT RESMI PEMERINTAH KABUPATEN MIMIKA -->
+                    <div class="kop-header">
+                        <div class="kop-logo">
+                            <!-- Emblem Vektor Resmi Kabupaten Mimika -->
+                            <svg id="doc-logo-svg" viewBox="0 0 220 260" width="64" height="76" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo Pemerintah Kabupaten Mimika">
+                                <!-- Perisai Luar Putih & Hitam -->
+                                <path d="M 40 8 L 180 8 L 208 40 L 208 158 C 208 210 166 238 110 255 C 54 238 12 210 12 158 L 12 40 Z" fill="#FFFFFF" stroke="#111111" stroke-width="3.5"/>
+                                <!-- Perisai Kuning Utama -->
+                                <path d="M 44 15 L 176 15 L 200 44 L 200 155 C 200 202 162 229 110 245 C 58 229 20 202 20 155 L 20 44 Z" fill="#FFF200" stroke="#111111" stroke-width="2.5"/>
+                                <!-- Teks KABUPATEN MIMIKA -->
+                                <text x="110" y="38" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="14" fill="#111111" letter-spacing="0.4">KABUPATEN MIMIKA</text>
+                                <!-- Langit Biru -->
+                                <path d="M 20 46 L 200 46 L 200 84 L 20 84 Z" fill="#0095DA" stroke="#111111" stroke-width="1.8"/>
+                                <!-- Pegunungan Hijau & Puncak Salju -->
+                                <path d="M 20 84 L 54 64 L 84 74 L 110 50 L 142 72 L 166 61 L 200 84 Z" fill="#008C44" stroke="#111111" stroke-width="1.8" stroke-linejoin="round"/>
+                                <path d="M 110 50 L 97 65 L 105 60 L 111 67 L 117 60 L 123 65 Z" fill="#FFFFFF" stroke="#111111" stroke-width="1" stroke-linejoin="round"/>
+                                <!-- Sungai Biru -->
+                                <path d="M 20 96 Q 52 90 82 97 T 142 96 T 200 94 L 200 105 Q 170 109 142 106 T 82 107 T 20 105 Z" fill="#0095DA"/>
+                                <!-- Struktur Menara Merah Muda -->
+                                <g fill="#E68A8C" stroke="#111111" stroke-width="1.2">
+                                    <polygon points="94,84 126,84 124,132 117,144 117,184 103,184 103,144 96,132"/>
+                                    <polygon points="99,89 108,89 99,102" fill="#FFF200"/>
+                                    <polygon points="112,89 121,89 121,102" fill="#FFF200"/>
+                                    <polygon points="100,107 110,97 110,114" fill="#FFF200"/>
+                                    <polygon points="120,107 112,97 112,114" fill="#FFF200"/>
+                                    <polygon points="100,120 110,120 103,132" fill="#FFF200"/>
+                                    <polygon points="112,120 120,120 117,132" fill="#FFF200"/>
+                                </g>
+                                <!-- Kalung Hiasan Adat Berbintik Cokelat -->
+                                <path d="M 65 118 C 62 162 82 184 110 184 C 138 184 158 162 155 118 L 143 121 C 145 152 131 169 110 169 C 89 169 75 152 77 121 Z" fill="#FFFFFF" stroke="#8C5828" stroke-width="1.4"/>
+                                <g fill="#9E622B">
+                                    <circle cx="71" cy="127" r="2"/><circle cx="72" cy="138" r="2"/><circle cx="76" cy="150" r="2"/>
+                                    <circle cx="83" cy="161" r="2"/><circle cx="94" cy="171" r="2"/><circle cx="110" cy="175" r="2"/>
+                                    <circle cx="126" cy="171" r="2"/><circle cx="137" cy="161" r="2"/><circle cx="144" cy="150" r="2"/>
+                                    <circle cx="148" cy="138" r="2"/><circle cx="149" cy="127" r="2"/>
+                                </g>
+                                <!-- Setangkai Padi Kuning (Kiri) -->
+                                <g stroke="#111111" stroke-width="1.2">
+                                    <path d="M 48 112 C 42 154 64 188 124 210" fill="none" stroke="#B47B00" stroke-width="2.5" stroke-linecap="round"/>
+                                    <ellipse cx="43" cy="120" rx="3.5" ry="7.5" transform="rotate(-25 43 120)" fill="#F59E0B"/>
+                                    <ellipse cx="42" cy="134" rx="3.5" ry="7.5" transform="rotate(-32 42 134)" fill="#F59E0B"/>
+                                    <ellipse cx="44" cy="148" rx="3.5" ry="7.5" transform="rotate(-40 44 148)" fill="#F59E0B"/>
+                                    <ellipse cx="50" cy="162" rx="3.5" ry="7.5" transform="rotate(-48 50 162)" fill="#F59E0B"/>
+                                    <ellipse cx="59" cy="174" rx="3.5" ry="7.5" transform="rotate(-55 59 174)" fill="#F59E0B"/>
+                                    <ellipse cx="71" cy="184" rx="3.5" ry="7.5" transform="rotate(-62 71 184)" fill="#F59E0B"/>
+                                    <ellipse cx="84" cy="193" rx="3.5" ry="7.5" transform="rotate(-68 84 193)" fill="#F59E0B"/>
+                                </g>
+                                <!-- Setangkai Kapas Hijau-Putih (Kanan) -->
+                                <g stroke="#111111" stroke-width="1.2">
+                                    <path d="M 168 116 C 174 156 152 188 94 210" fill="none" stroke="#008C44" stroke-width="2.8" stroke-linecap="round"/>
+                                    <circle cx="164" cy="122" r="6" fill="#FFFFFF"/><path d="M 158 125 Q 164 132 170 125" fill="#008C44"/>
+                                    <circle cx="163" cy="138" r="6.5" fill="#FFFFFF"/><path d="M 157 141 Q 163 148 169 141" fill="#008C44"/>
+                                    <circle cx="158" cy="154" r="6.5" fill="#FFFFFF"/><path d="M 152 157 Q 158 164 164 157" fill="#008C44"/>
+                                    <circle cx="149" cy="169" r="6.5" fill="#FFFFFF"/><path d="M 143 172 Q 149 179 155 172" fill="#008C44"/>
+                                    <circle cx="136" cy="182" r="6.5" fill="#FFFFFF"/><path d="M 130 185 Q 136 192 142 185" fill="#008C44"/>
+                                </g>
+                                <!-- Pita Merah Muda BERSATU MEMBANGUN -->
+                                <path d="M 52 213 Q 110 241 168 213 L 163 197 Q 110 223 57 197 Z" fill="#E68A8C" stroke="#111111" stroke-width="1.5"/>
+                                <defs>
+                                    <path id="ribbonCurve" d="M 60 212 Q 110 236 160 212"/>
+                                </defs>
+                                <text font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="9.5" fill="#111111" letter-spacing="0.4">
+                                    <textPath href="#ribbonCurve" startOffset="50%" text-anchor="middle">BERSATU MEMBANGUN</textPath>
+                                </text>
+                            </svg>
+                            <img id="doc-logo-img" src="" alt="Logo Instansi" style="display:none; width:64px; height:76px; object-fit:contain;">
+                        </div>
+
+                        <div class="kop-text">
+                            <div class="kop-pemkab">PEMERINTAH KABUPATEN MIMIKA</div>
+                            <div class="kop-rsud">RUMAH SAKIT UMUM DAERAH</div>
+                            <div class="kop-addr">Jalan Yos Sudarso Kabupaten Mimika Provinsi Papua Tengah Kode Pos 99910</div>
+                            <div class="kop-addr">Handphone (Whatsapp) 08114905585, Pos-el rsudkabmimika@gmail.com</div>
+                        </div>
+                    </div>
+                    <div class="kop-line"></div>
+
+                    <!-- JUDUL DOKUMEN -->
+                    <div class="doc-title-block">
+                        <div class="doc-title">DAFTAR PENILAIAN PELAKSANAAN PEKERJAAN TENAGA UMUM</div>
+                        <div id="doc-periode" class="doc-period">PERIODE JANUARI 2025 s/d 31 DESEMBER 2025</div>
+                    </div>
+
+                    <!-- IDENTITAS YANG DINILAI -->
+                    <table class="id-table">
+                        <tr>
+                            <td style="width: 118px;">Nama yang di nilai</td>
+                            <td style="width: 10px;">:</td>
+                            <td id="doc-nama" style="font-weight: 700;"></td>
+                        </tr>
+                        <tr>
+                            <td>Pendidikan</td>
+                            <td>:</td>
+                            <td id="doc-pendidikan"></td>
+                        </tr>
+                        <tr>
+                            <td>Jabatan</td>
+                            <td>:</td>
+                            <td id="doc-jabatan"></td>
+                        </tr>
+                        <tr>
+                            <td>Unit kerja</td>
+                            <td>:</td>
+                            <td id="doc-unit"></td>
+                        </tr>
+                    </table>
+
+                    <!-- TABEL PENILAIAN UTAMA -->
+                    <table class="eval-table">
+                        <thead>
+                            <tr>
+                                <th rowspan="2" style="width: 32px;">NO</th>
+                                <th rowspan="2" style="width: 33%;">UNSUR YANG DI NILAI</th>
+                                <th colspan="2" style="width: 31%;">NILAI</th>
+                                <th rowspan="2">KETERANGAN</th>
+                            </tr>
+                            <tr>
+                                <th style="width: 12%;">ANGKA</th>
+                                <th style="width: 19%;">SEBUTAN</th>
+                            </tr>
+                        </thead>
+                        <tbody id="doc-table-body">
+                            <!-- Baris 1 s/d 10 dirender oleh JS -->
+                        </tbody>
+                        <tbody>
+                            <!-- Baris 11: Jumlah Absensi -->
+                            <tr>
+                                <td rowspan="4" class="text-center" style="vertical-align: top; padding-top: 5px;">11</td>
+                                <td style="padding: 2.5px 5px;">
+                                    <div>Jumlah Absensi</div>
+                                    <div style="padding-left: 16px;">a. &nbsp;Hadir</div>
+                                </td>
+                                <td id="doc-abs-hadir-angka" class="text-center" style="vertical-align: bottom;"></td>
+                                <td id="doc-abs-hadir-sebutan" class="text-center" style="vertical-align: bottom;"></td>
+                                <td id="doc-abs-hadir-ket" style="vertical-align: bottom;"></td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 2.5px 5px 2.5px 21px;">b. &nbsp;Sakit</td>
+                                <td id="doc-abs-sakit-angka" class="text-center"></td>
+                                <td id="doc-abs-sakit-sebutan" class="text-center"></td>
+                                <td id="doc-abs-sakit-ket"></td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 2.5px 5px 2.5px 21px;">c. &nbsp;Ijin</td>
+                                <td id="doc-abs-ijin-angka" class="text-center"></td>
+                                <td id="doc-abs-ijin-sebutan" class="text-center"></td>
+                                <td id="doc-abs-ijin-ket"></td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 2.5px 5px 2.5px 21px;">d. &nbsp;Alpa</td>
+                                <td id="doc-abs-alpa-angka" class="text-center"></td>
+                                <td id="doc-abs-alpa-sebutan" class="text-center"></td>
+                                <td id="doc-abs-alpa-ket"></td>
+                            </tr>
+
+                            <!-- Baris Jumlah -->
+                            <tr>
+                                <td></td>
+                                <td style="padding: 4px 5px;">Jumlah</td>
+                                <td id="doc-jumlah-angka" class="text-center font-bold"></td>
+                                <td id="doc-jumlah-sebutan" class="text-center"></td>
+                                <td></td>
+                            </tr>
+
+                            <!-- Baris Nilai Rata-rata -->
+                            <tr>
+                                <td></td>
+                                <td style="padding: 4px 5px;">Nilai rata - rata</td>
+                                <td id="doc-rata-angka" class="text-center font-bold"></td>
+                                <td id="doc-rata-sebutan" class="text-center font-bold"></td>
+                                <td></td>
+                            </tr>
+
+                            <!-- Blok Nama Penilai & Rekomendasi 1 -->
+                            <tr>
+                                <td></td>
+                                <td colspan="2" style="vertical-align: top; height: 64px; padding: 4px 5px;">
+                                    <div style="display:flex; flex-direction:column; justify-content:space-between; height:56px;">
+                                        <div>Nama Penilai &nbsp;&nbsp;: <span id="doc-penilai-nama" class="font-bold"></span></div>
+                                        <div>Tanda Tangan &nbsp;:</div>
+                                    </div>
+                                </td>
+                                <td colspan="2" style="vertical-align: top; padding: 4px 5px;">
+                                    <div>Rekomendasi :</div>
+                                    <div id="doc-rek-penilai" style="margin-top: 3px; white-space: pre-wrap;"></div>
+                                </td>
+                            </tr>
+
+                            <!-- Blok Mengetahui & Rekomendasi 2 -->
+                            <tr>
+                                <td></td>
+                                <td colspan="2" style="vertical-align: top; height: 74px; padding: 4px 5px;">
+                                    <div>Mengetahui</div>
+                                    <div>Kepala Instalasi/Kepala Ruangan/Pj</div>
+                                    <div style="margin-top: 22px;">
+                                        <table style="border-collapse: collapse; width: 100%; font-size: 9.5pt;">
+                                            <tr>
+                                                <td style="border:none; padding:0; width: 42px;">Nama</td>
+                                                <td style="border:none; padding:0; width: 8px;">:</td>
+                                                <td id="doc-mengetahui-nama" style="border:none; padding:0; font-weight:700;"></td>
+                                            </tr>
+                                            <tr>
+                                                <td style="border:none; padding:0;">Nip</td>
+                                                <td style="border:none; padding:0;">:</td>
+                                                <td id="doc-mengetahui-nip" style="border:none; padding:0;"></td>
+                                            </tr>
+                                        </table>
+                                    </div>
+                                </td>
+                                <td colspan="2" style="vertical-align: top; padding: 4px 5px;">
+                                    <div>Rekomendasi :</div>
+                                    <div id="doc-rek-mengetahui" style="margin-top: 3px; white-space: pre-wrap;"></div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <!-- CATATAN KAKI -->
+                    <div class="catatan-box">
+                        <div>Catatan :</div>
+                        <table class="catatan-table">
+                            <tr><td style="width: 16px;">1.</td><td>Nilai 91 s/d 100 sebutan amat baik</td></tr>
+                            <tr><td>2.</td><td>Nilai 76 s/d 90 sebutan baik</td></tr>
+                            <tr><td>3.</td><td>Nilai 61 s/d 75 sebutan cukup</td></tr>
+                            <tr><td>4.</td><td>Nilai 51 s/d 60 sebutan sedang</td></tr>
+                            <tr><td>5.</td><td>Nilai 50 ke bawah sebutan kurang</td></tr>
+                        </table>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ======================================================================
+         MODAL KONFIRMASI RESET & MODAL PASTE TEKS
+         ====================================================================== -->
+    <div id="reset-modal" class="modal-backdrop no-print">
+        <div class="modal-card">
+            <h3 style="margin:0 0 8px 0; font-size:15px;">Reset Semua Data Formulir?</h3>
+            <p style="margin:0 0 16px 0; font-size:12.5px; color:var(--text-muted);">
+                Seluruh data identitas pegawai, nilai angka, absensi, dan rekomendasi akan dikosongkan kembali seperti formulir baru.
+            </p>
+            <div style="display:flex; justify-content:flex-end; gap:8px;">
+                <button type="button" class="btn btn-neutral" onclick="closeResetModal()">Batal</button>
+                <button type="button" class="btn" style="background:var(--rose); color:#fff;" onclick="confirmResetForm()">Ya, Kosongkan</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="paste-modal" class="modal-backdrop no-print">
+        <div class="modal-card" style="max-width:540px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border-light); padding-bottom:8px; margin-bottom:10px;">
+                <h3 style="margin:0; font-size:14px;">Paste Teks dari File PDF / Word</h3>
+                <button type="button" onclick="closePasteModal()" style="background:none; border:none; font-weight:700; cursor:pointer;">✕</button>
+            </div>
+            <p style="margin:0 0 10px 0; font-size:12px; color:var(--text-muted);">
+                Salin seluruh teks dari file PDF atau Microsoft Word Anda (<strong>Ctrl+A</strong> lalu <strong>Ctrl+C</strong>), kemudian tempelkan (<strong>Ctrl+V</strong>) di bawah ini untuk mengisi formulir secara otomatis:
+            </p>
+            <textarea id="paste-textarea" rows="8" class="form-control" style="font-family:monospace; font-size:11.5px; margin-bottom:12px;" placeholder="Tempelkan teks formulir penilaian di sini..."></textarea>
+            <div style="display:flex; justify-content:flex-end; gap:8px;">
+                <button type="button" class="btn btn-neutral" onclick="closePasteModal()">Batal</button>
+                <button type="button" class="btn btn-indigo" onclick="processPastedText()">Proses &amp; Isi Form</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFIKASI -->
+    <div id="toast-box" class="toast-box no-print">
+        <span style="width:8px; height:8px; border-radius:50%; background:#34d399;"></span>
+        <span id="toast-text">Notifikasi</span>
+    </div>
+
+    <!-- STATE JSON TERTANAM UNTUK EXPORT/IMPORT MANDIRI -->
+    <script id="saved-form-data" type="application/json">null</script>
+
+    <script>
+        /* ==========================================================================
+           LOGIKA INTI APLIKASI (100% NATIVE JAVASCRIPT - TANPA DEPENDENSI EKSTERNAL)
+           ========================================================================== */
+        const STORAGE_KEY = 'rsud_mimika_penilaian_tenaga_umum_v2';
+
+        const CRITERIA_LIST = [
+            { id: 1, label: 'Orientasi Pelayanan', keywords: ['orientasi pelayanan'] },
+            { id: 2, label: 'Integritas', keywords: ['integritas'] },
+            { id: 3, label: 'Komitmen', keywords: ['komitmen'] },
+            { id: 4, label: 'Disiplin', keywords: ['disiplin'] },
+            { id: 5, label: 'Kerjasama', keywords: ['kerjasama', 'kerja sama'] },
+            { id: 6, label: 'Pengendalian dan Pencegahan Infeksi (penerapan 5R : ringkas, rapi, resik, rawat, rajin)', keywords: ['pengendalian dan pencegahan infeksi', 'pencegahan infeksi', 'penerapan 5r'] },
+            { id: 7, label: 'Komunikasi (menerapkan 5S : senyum, salam, sapa, sopan, santun)', keywords: ['komunikasi', 'menerapkan 5s'] },
+            { id: 8, label: 'Kepemimpinan', keywords: ['kepemimpinan'] },
+            { id: 9, label: 'Kepatuhan terhadap SPO Instalasi/Ruangan', keywords: ['kepatuhan terhadap spo', 'spo instalasi'] },
+            { id: 10, label: 'Masa berlaku STR', keywords: ['masa berlaku str', 'berlaku str'] }
+        ];
+
+        // 1. Menghitung Sebutan berdasarkan aturan Catatan Kaki
+        function getSebutan(val) {
+            if (val === '' || val === null || val === undefined || isNaN(val)) {
+                return { text: '', pillClass: '' };
+            }
+            const n = Number(val);
+            if (n >= 91) return { text: 'Amat Baik', pillClass: 'pill-amat-baik' };
+            if (n >= 76) return { text: 'Baik',      pillClass: 'pill-baik' };
+            if (n >= 61) return { text: 'Cukup',     pillClass: 'pill-cukup' };
+            if (n >= 51) return { text: 'Sedang',    pillClass: 'pill-sedang' };
+            return              { text: 'Kurang',    pillClass: 'pill-kurang' };
+        }
+
+        // 2. Render Baris Editor (Kiri) & Baris Dokumen A4 (Kanan)
+        function renderCriteriaRows() {
+            const editorContainer = document.getElementById('criteria-editor-container');
+            const docTbody = document.getElementById('doc-table-body');
+            if (!editorContainer || !docTbody) return;
+
+            let editorHTML = '';
+            let docHTML = '';
+
+            CRITERIA_LIST.forEach(item => {
+                editorHTML += `
+                    <div class="criterion-box">
+                        <div class="criterion-top">
+                            <div class="criterion-name">${item.id}. ${item.label}</div>
+                            <span id="ui-sebutan-${item.id}" class="sebutan-pill">-</span>
+                        </div>
+                        <div class="criterion-inputs">
+                            <input type="number" id="in-angka-${item.id}" min="0" max="100" step="0.01"
+                                   class="form-control" style="text-align:center; font-weight:700;"
+                                   placeholder="Nilai" oninput="syncForm()">
+                            <input type="text" id="in-ket-${item.id}" class="form-control"
+                                   placeholder="Keterangan (opsional)" oninput="syncForm()">
+                        </div>
+                    </div>
+                `;
+
+                docHTML += `
+                    <tr>
+                        <td class="text-center" style="vertical-align: top;">${item.id}</td>
+                        <td style="vertical-align: top;">${item.label}</td>
+                        <td id="doc-angka-${item.id}" class="text-center font-bold"></td>
+                        <td id="doc-sebutan-${item.id}" class="text-center"></td>
+                        <td id="doc-ket-${item.id}"></td>
+                    </tr>
+                `;
+            });
+
+            editorContainer.innerHTML = editorHTML;
+            docTbody.innerHTML = docHTML;
+        }
+
+        // 3. Sinkronisasi Real-Time dari Editor ke Preview A4 & Auto-Save
+        function syncForm() {
+            const setTxt = (id, val) => {
+                const el = document.getElementById(id);
+                if (el) el.textContent = val;
+            };
+            const getVal = (id) => {
+                const el = document.getElementById(id);
+                return el ? el.value : '';
+            };
+
+            setTxt('doc-periode', getVal('in-periode'));
+            setTxt('doc-nama', getVal('in-nama'));
+            setTxt('doc-pendidikan', getVal('in-pendidikan'));
+            setTxt('doc-jabatan', getVal('in-jabatan'));
+            setTxt('doc-unit', getVal('in-unit'));
+
+            let total = 0;
+            let count = 0;
+
+            CRITERIA_LIST.forEach(item => {
+                const raw = getVal(`in-angka-${item.id}`).trim();
+                const ket = getVal(`in-ket-${item.id}`);
+                const pillEl = document.getElementById(`ui-sebutan-${item.id}`);
+
+                let num = null;
+                if (raw !== '' && !isNaN(parseFloat(raw))) {
+                    num = parseFloat(raw);
+                    total += num;
+                    count++;
+                }
+
+                const seb = getSebutan(num);
+                if (pillEl) {
+                    pillEl.textContent = seb.text || '-';
+                    pillEl.className = 'sebutan-pill ' + (seb.pillClass || '');
+                }
+
+                setTxt(`doc-angka-${item.id}`, raw);
+                setTxt(`doc-sebutan-${item.id}`, seb.text);
+                setTxt(`doc-ket-${item.id}`, ket);
+            });
+
+            if (count > 0) {
+                const totalStr = Number.isInteger(total) ? String(total) : total.toFixed(2).replace(/\.00$/, '');
+                const avg = total / count;
+                const avgStr = Number.isInteger(avg) ? String(avg) : avg.toFixed(2).replace(/\.00$/, '');
+                const avgSeb = getSebutan(avg).text;
+
+                setTxt('ui-total-angka', totalStr);
+                setTxt('ui-avg-angka', avgStr);
+                setTxt('ui-avg-sebutan', avgSeb ? `(${avgSeb})` : '');
+
+                setTxt('doc-jumlah-angka', totalStr);
+                setTxt('doc-rata-angka', avgStr);
+                setTxt('doc-rata-sebutan', avgSeb);
+            } else {
+                setTxt('ui-total-angka', '0');
+                setTxt('ui-avg-angka', '0');
+                setTxt('ui-avg-sebutan', '');
+                setTxt('doc-jumlah-angka', '');
+                setTxt('doc-rata-angka', '');
+                setTxt('doc-rata-sebutan', '');
+            }
+
+            ['hadir', 'sakit', 'ijin', 'alpa'].forEach(k => {
+                setTxt(`doc-abs-${k}-angka`, getVal(`abs-${k}-angka`));
+                setTxt(`doc-abs-${k}-sebutan`, getVal(`abs-${k}-sebutan`));
+                setTxt(`doc-abs-${k}-ket`, getVal(`abs-${k}-ket`));
+            });
+
+            setTxt('doc-penilai-nama', getVal('in-penilai-nama'));
+            setTxt('doc-rek-penilai', getVal('in-rek-penilai'));
+            setTxt('doc-mengetahui-nama', getVal('in-mengetahui-nama'));
+            setTxt('doc-mengetahui-nip', getVal('in-mengetahui-nip'));
+            setTxt('doc-rek-mengetahui', getVal('in-rek-mengetahui'));
+
+            saveDraftToLocal();
+        }
+
+        // Memastikan semua kolom input tetap aktif dan dapat diedit
+        function unlockAllFields() {
+            const editor = document.getElementById('panel-editor');
+            if (!editor) return;
+            editor.querySelectorAll('input, textarea').forEach(el => {
+                if (el.type === 'file') return;
+                el.disabled = false;
+                el.readOnly = false;
+                el.removeAttribute('disabled');
+                el.removeAttribute('readonly');
+            });
+            if (window.innerWidth < 1024) {
+                switchMobileTab('input');
+            }
+        }
+
+        // 4. Koleksi & Pemulihan State Formulir
+        function collectFormState() {
+            const criteria = {};
+            CRITERIA_LIST.forEach(item => {
+                criteria[item.id] = {
+                    angka: document.getElementById(`in-angka-${item.id}`)?.value || '',
+                    ket: document.getElementById(`in-ket-${item.id}`)?.value || ''
+                };
+            });
+
+            const imgEl = document.getElementById('doc-logo-img');
+            const customLogo = (imgEl && imgEl.style.display !== 'none' && imgEl.src) ? imgEl.src : '';
+
+            return {
+                app: 'RSUD_MIMIKA_PENILAIAN_TENAGA_UMUM',
+                version: '2.0',
+                periode: document.getElementById('in-periode')?.value || '',
+                identitas: {
+                    nama: document.getElementById('in-nama')?.value || '',
+                    pendidikan: document.getElementById('in-pendidikan')?.value || '',
+                    jabatan: document.getElementById('in-jabatan')?.value || '',
+                    unit: document.getElementById('in-unit')?.value || ''
+                },
+                criteria: criteria,
+                absensi: {
+                    hadir: {
+                        angka: document.getElementById('abs-hadir-angka')?.value || '',
+                        sebutan: document.getElementById('abs-hadir-sebutan')?.value || '',
+                        ket: document.getElementById('abs-hadir-ket')?.value || ''
+                    },
+                    sakit: {
+                        angka: document.getElementById('abs-sakit-angka')?.value || '',
+                        sebutan: document.getElementById('abs-sakit-sebutan')?.value || '',
+                        ket: document.getElementById('abs-sakit-ket')?.value || ''
+                    },
+                    ijin: {
+                        angka: document.getElementById('abs-ijin-angka')?.value || '',
+                        sebutan: document.getElementById('abs-ijin-sebutan')?.value || '',
+                        ket: document.getElementById('abs-ijin-ket')?.value || ''
+                    },
+                    alpa: {
+                        angka: document.getElementById('abs-alpa-angka')?.value || '',
+                        sebutan: document.getElementById('abs-alpa-sebutan')?.value || '',
+                        ket: document.getElementById('abs-alpa-ket')?.value || ''
+                    }
+                },
+                pengesahan: {
+                    penilaiNama: document.getElementById('in-penilai-nama')?.value || '',
+                    rekPenilai: document.getElementById('in-rek-penilai')?.value || '',
+                    mengetahuiNama: document.getElementById('in-mengetahui-nama')?.value || '',
+                    mengetahuiNip: document.getElementById('in-mengetahui-nip')?.value || '',
+                    rekMengetahui: document.getElementById('in-rek-mengetahui')?.value || ''
+                },
+                customLogo: customLogo
+            };
+        }
+
+        function applyFormState(state) {
+            if (!state || typeof state !== 'object') return;
+            unlockAllFields();
+
+            if (state.periode !== undefined) document.getElementById('in-periode').value = state.periode;
+            if (state.identitas) {
+                if (state.identitas.nama !== undefined) document.getElementById('in-nama').value = state.identitas.nama;
+                if (state.identitas.pendidikan !== undefined) document.getElementById('in-pendidikan').value = state.identitas.pendidikan;
+                if (state.identitas.jabatan !== undefined) document.getElementById('in-jabatan').value = state.identitas.jabatan;
+                if (state.identitas.unit !== undefined) document.getElementById('in-unit').value = state.identitas.unit;
+            }
+            if (state.criteria) {
+                CRITERIA_LIST.forEach(item => {
+                    const c = state.criteria[item.id] || state.criteria[String(item.id)];
+                    if (c) {
+                        if (c.angka !== undefined) document.getElementById(`in-angka-${item.id}`).value = c.angka;
+                        if (c.ket !== undefined) document.getElementById(`in-ket-${item.id}`).value = c.ket;
+                    }
+                });
+            }
+            if (state.absensi) {
+                ['hadir', 'sakit', 'ijin', 'alpa'].forEach(k => {
+                    const a = state.absensi[k];
+                    if (a) {
+                        if (a.angka !== undefined) document.getElementById(`abs-${k}-angka`).value = a.angka;
+                        if (a.sebutan !== undefined) document.getElementById(`abs-${k}-sebutan`).value = a.sebutan;
+                        if (a.ket !== undefined) document.getElementById(`abs-${k}-ket`).value = a.ket;
+                    }
+                });
+            }
+            if (state.pengesahan) {
+                const p = state.pengesahan;
+                if (p.penilaiNama !== undefined) document.getElementById('in-penilai-nama').value = p.penilaiNama;
+                if (p.rekPenilai !== undefined) document.getElementById('in-rek-penilai').value = p.rekPenilai;
+                if (p.mengetahuiNama !== undefined) document.getElementById('in-mengetahui-nama').value = p.mengetahuiNama;
+                if (p.mengetahuiNip !== undefined) document.getElementById('in-mengetahui-nip').value = p.mengetahuiNip;
+                if (p.rekMengetahui !== undefined) document.getElementById('in-rek-mengetahui').value = p.rekMengetahui;
+            }
+            if (state.customLogo) {
+                const imgEl = document.getElementById('doc-logo-img');
+                const svgEl = document.getElementById('doc-logo-svg');
+                imgEl.src = state.customLogo;
+                imgEl.style.display = 'block';
+                svgEl.style.display = 'none';
+            }
+
+            unlockAllFields();
+            syncForm();
+        }
+
+        function saveDraftToLocal() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(collectFormState()));
+                const now = new Date();
+                const hh = String(now.getHours()).padStart(2, '0');
+                const mm = String(now.getMinutes()).padStart(2, '0');
+                const lbl = document.getElementById('autosave-label');
+                if (lbl) lbl.textContent = `Draf tersimpan otomatis (${hh}:${mm})`;
+            } catch (e) {}
+        }
+
+        function loadInitialState() {
+            // Prioritas 1: Data JSON tertanam (jika dibuka dari file hasil Simpan HTML)
+            try {
+                const embedded = document.getElementById('saved-form-data');
+                if (embedded && embedded.textContent.trim() && embedded.textContent.trim() !== 'null') {
+                    applyFormState(JSON.parse(embedded.textContent.trim()));
+                    return;
+                }
+            } catch (e) {}
+
+            // Prioritas 2: Draf terakhir dari LocalStorage
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    applyFormState(JSON.parse(raw));
+                    return;
+                }
+            } catch (e) {}
+
+            syncForm();
+        }
+
+        // Upload Logo Instansi Kustom
+        function handleLogoUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const imgEl = document.getElementById('doc-logo-img');
+                const svgEl = document.getElementById('doc-logo-svg');
+                imgEl.src = e.target.result;
+                imgEl.style.display = 'block';
+                svgEl.style.display = 'none';
+                saveDraftToLocal();
+                showToast('Logo kop surat diperbarui');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        /* ==========================================================================
+           5. EXPORT FILE (JSON, HTML MANDIRI, WORD .DOC, TEMPLATE)
+           ========================================================================== */
+        function getSafeFilename(ext) {
+            const nama = (document.getElementById('in-nama')?.value || '').trim().replace(/[^a-zA-Z0-9_\- ]/g, '').replace(/\s+/g, '_');
+            return (nama ? `Penilaian_${nama}` : 'Penilaian_Tenaga_Umum_RSUD_Mimika') + `.${ext}`;
+        }
+
+        function triggerDownload(content, filename, mimeType) {
+            const blob = new Blob([content], { type: mimeType });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            setTimeout(() => {
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            }, 150);
+        }
+
+        function exportDataJSON() {
+            const state = collectFormState();
+            const filename = getSafeFilename('json');
+            triggerDownload(JSON.stringify(state, null, 2), filename, 'application/json;charset=utf-8');
+            showToast(`Data JSON "${filename}" berhasil disimpan`);
+        }
+
+        function exportDocumentHTML() {
+            const state = collectFormState();
+            const stateJson = JSON.stringify(state).replace(/<\/script>/gi, '<\\/script>');
+            const docClone = document.documentElement.cloneNode(true);
+
+            const scriptNode = docClone.querySelector('#saved-form-data');
+            if (scriptNode) scriptNode.textContent = stateJson;
+
+            const origInputs = document.querySelectorAll('input[type="text"], input[type="number"]');
+            const cloneInputs = docClone.querySelectorAll('input[type="text"], input[type="number"]');
+            origInputs.forEach((inp, i) => {
+                if (cloneInputs[i]) {
+                    cloneInputs[i].setAttribute('value', inp.value);
+                    cloneInputs[i].removeAttribute('disabled');
+                    cloneInputs[i].removeAttribute('readonly');
+                }
+            });
+
+            const origAreas = document.querySelectorAll('textarea');
+            const cloneAreas = docClone.querySelectorAll('textarea');
+            origAreas.forEach((ta, i) => {
+                if (cloneAreas[i]) {
+                    cloneAreas[i].textContent = ta.value;
+                    cloneAreas[i].removeAttribute('disabled');
+                    cloneAreas[i].removeAttribute('readonly');
+                }
+            });
+
+            const diag = docClone.querySelector('#diag-banner');
+            if (diag) diag.classList.remove('show');
+
+            const filename = getSafeFilename('html');
+            triggerDownload('<!DOCTYPE html>\n' + docClone.outerHTML, filename, 'text/html;charset=utf-8');
+            showToast(`Dokumen HTML "${filename}" siap dibuka & diedit kapan saja`);
+        }
+
+        function exportDocumentWord() {
+            const docEl = document.getElementById('a4-document');
+            if (!docEl) return;
+            const stateJson = JSON.stringify(collectFormState()).replace(/<\/script>/gi, '<\\/script>');
+            const wordHtml = `<!DOCTYPE html>
+<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word">
+<head>
+<meta charset="utf-8">
+<title>Daftar Penilaian Tenaga Umum - RSUD Mimika</title>
+<style>
+@page { size: A4 portrait; margin: 1cm 1.4cm; }
+body { font-family: 'Times New Roman', serif; font-size: 10pt; color: #000; }
+.kop-pemkab { font-family: Arial, sans-serif; font-size: 13pt; font-weight: bold; text-align: center; }
+.kop-rsud { font-family: Arial, sans-serif; font-size: 15.5pt; font-weight: bold; text-align: center; }
+.kop-addr { font-family: Arial, sans-serif; font-size: 8.5pt; text-align: center; }
+.kop-line { border-top: 2.5pt solid #000; border-bottom: 1pt solid #000; height: 2pt; margin: 4pt 0 10pt 0; }
+.doc-title, .doc-period { font-weight: bold; text-align: center; text-transform: uppercase; }
+table.eval-table { width: 100%; border-collapse: collapse; font-size: 9.5pt; }
+table.eval-table th, table.eval-table td { border: 1pt solid #000; padding: 3pt 4pt; }
+table.eval-table th { text-align: center; font-weight: bold; }
+</style>
+</head>
+<body>
+${docEl.innerHTML}
+<script id="saved-form-data" type="application/json">${stateJson}<\/script>
+</body>
+</html>`;
+            const filename = getSafeFilename('doc');
+            triggerDownload('\ufeff' + wordHtml, filename, 'application/msword;charset=utf-8');
+            showToast(`Dokumen Word "${filename}" berhasil diunduh`);
+        }
+
+        function downloadTemplateJSON() {
+            const tpl = {
+                app: 'RSUD_MIMIKA_PENILAIAN_TENAGA_UMUM',
+                periode: 'PERIODE JANUARI 2025 s/d 31 DESEMBER 2025',
+                identitas: { nama: '', pendidikan: '', jabatan: '', unit: '' },
+                criteria: {
+                    '1': { angka: '', ket: '' }, '2': { angka: '', ket: '' }, '3': { angka: '', ket: '' },
+                    '4': { angka: '', ket: '' }, '5': { angka: '', ket: '' }, '6': { angka: '', ket: '' },
+                    '7': { angka: '', ket: '' }, '8': { angka: '', ket: '' }, '9': { angka: '', ket: '' },
+                    '10': { angka: '', ket: '' }
+                },
+                absensi: {
+                    hadir: { angka: '', sebutan: 'Hari', ket: '' },
+                    sakit: { angka: '', sebutan: 'Hari', ket: '' },
+                    ijin: { angka: '', sebutan: 'Hari', ket: '' },
+                    alpa: { angka: '', sebutan: 'Hari', ket: '' }
+                },
+                pengesahan: { penilaiNama: '', rekPenilai: '', mengetahuiNama: '', mengetahuiNip: '', rekMengetahui: '' }
+            };
+            triggerDownload(JSON.stringify(tpl, null, 2), 'Template_Penilaian_RSUD_Mimika.json', 'application/json;charset=utf-8');
+            showToast('Template JSON kosong berhasil diunduh');
+        }
+
+        /* ==========================================================================
+           6. IMPORT FILE MULTI-FORMAT NATIVE (JSON, HTML, DOCX, PDF, DOC, CSV, TXT)
+           ========================================================================== */
+        function triggerImportPicker() {
+            const inp = document.getElementById('file-import-input');
+            if (inp) {
+                inp.value = '';
+                inp.click();
+            }
+        }
+
+        function handleFileImport(event) {
+            const inp = event.target;
+            const file = inp && inp.files ? inp.files[0] : null;
+            if (inp) inp.value = '';
+            if (file) processImportedFile(file);
+        }
+
+        async function processImportedFile(file) {
+            const name = file.name.toLowerCase();
+            unlockAllFields();
+
+            try {
+                if (name.endsWith('.docx')) {
+                    await importNativeDOCX(file);
+                    return;
+                }
+                if (name.endsWith('.pdf')) {
+                    await importNativePDF(file);
+                    return;
+                }
+                if (name.endsWith('.doc')) {
+                    await importNativeDOC(file);
+                    return;
+                }
+
+                const text = await file.text();
+                if (name.endsWith('.json')) {
+                    const parsed = JSON.parse(text.replace(/^\uFEFF/, '').trim());
+                    applyFormState(parsed);
+                    showDiag('success', `Berhasil Impor JSON: ${file.name}`, 'Seluruh data berhasil dimuat dan siap diedit.', buildSummaryList());
+                    showToast(`Berhasil mengimpor "${file.name}"`);
+                } else if (name.endsWith('.html') || name.endsWith('.htm')) {
+                    importHTMLText(text, file.name);
+                } else if (name.endsWith('.csv')) {
+                    parseCSVText(text);
+                    unlockAllFields();
+                    showDiag('success', `Berhasil Impor CSV: ${file.name}`, 'Data CSV berhasil dipetakan ke formulir.', buildSummaryList());
+                    showToast(`Berhasil mengimpor "${file.name}"`);
+                } else {
+                    parseDocumentTextToForm(text, null);
+                    unlockAllFields();
+                    showDiag('success', `Berhasil Impor Teks: ${file.name}`, 'Teks berhasil dipetakan ke kolom formulir.', buildSummaryList());
+                    showToast(`Berhasil mengimpor "${file.name}"`);
+                }
+            } catch (err) {
+                unlockAllFields();
+                showDiag('err', `Kendala Membaca File: ${file.name}`, `${err.message || 'Format tidak didukung.'} Anda dapat menyalin teks isi dokumen lalu klik tombol "Paste Teks".`);
+                showToast('Gagal mengimpor file.');
+            }
+        }
+
+        function importHTMLText(htmlContent, fileName) {
+            const doc = new DOMParser().parseFromString(htmlContent, 'text/html');
+            const script = doc.querySelector('#saved-form-data');
+            if (script && script.textContent.trim() && script.textContent.trim() !== 'null') {
+                applyFormState(JSON.parse(script.textContent.trim()));
+                showDiag('success', `Dokumen HTML Dimuat: ${fileName}`, 'Data formulir dipulihkan sepenuhnya dan siap diedit.', buildSummaryList());
+                showToast(`Dokumen "${fileName}" siap diedit`);
+                return;
+            }
+
+            const plain = doc.body ? (doc.body.innerText || doc.body.textContent || '') : '';
+            parseDocumentTextToForm(plain, htmlContent);
+            unlockAllFields();
+            showDiag('success', `Dokumen HTML Dimuat: ${fileName}`, 'Tabel & teks dokumen dipetakan ke formulir dan siap diedit.', buildSummaryList());
+            showToast(`Dokumen "${fileName}" siap diedit`);
+        }
+
+        // Ekstraktor ZIP & XML Bawaan Browser untuk File .DOCX (Tanpa CDN)
+        async function importNativeDOCX(file) {
+            const buf = await file.arrayBuffer();
+            const view = new DataView(buf);
+            const bytes = new Uint8Array(buf);
+
+            let eocd = -1;
+            for (let i = bytes.length - 22; i >= Math.max(0, bytes.length - 65557); i--) {
+                if (view.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+            }
+            if (eocd === -1) throw new Error('Arsip .docx tidak valid.');
+
+            const cdOffset = view.getUint32(eocd + 16, true);
+            const totalEntries = view.getUint16(eocd + 10, true);
+            const dec = new TextDecoder('utf-8');
+            let xmlStr = '';
+
+            let ptr = cdOffset;
+            for (let idx = 0; idx < totalEntries; idx++) {
+                if (ptr + 46 > bytes.length || view.getUint32(ptr, true) !== 0x02014b50) break;
+                const method = view.getUint16(ptr + 10, true);
+                const compSize = view.getUint32(ptr + 20, true);
+                const nameLen = view.getUint16(ptr + 28, true);
+                const extraLen = view.getUint16(ptr + 30, true);
+                const commentLen = view.getUint16(ptr + 32, true);
+                const localOffset = view.getUint32(ptr + 42, true);
+                const entryName = dec.decode(bytes.subarray(ptr + 46, ptr + 46 + nameLen));
+
+                if (entryName === 'word/document.xml') {
+                    const lName = view.getUint16(localOffset + 26, true);
+                    const lExtra = view.getUint16(localOffset + 28, true);
+                    const start = localOffset + 30 + lName + lExtra;
+                    const slice = bytes.subarray(start, start + compSize);
+
+                    if (method === 0) {
+                        xmlStr = dec.decode(slice);
+                    } else if (method === 8 && typeof DecompressionStream !== 'undefined') {
+                        const ds = new DecompressionStream('deflate-raw');
+                        const w = ds.writable.getWriter();
+                        w.write(slice);
+                        w.close();
+                        const out = await new Response(ds.readable).arrayBuffer();
+                        xmlStr = dec.decode(out);
+                    } else {
+                        throw new Error('Browser tidak mendukung dekompresi deflate-raw.');
+                    }
+                    break;
+                }
+                ptr += 46 + nameLen + extraLen + commentLen;
+            }
+
+            if (!xmlStr) throw new Error('Isi dokumen word/document.xml tidak ditemukan.');
+
+            const xmlDoc = new DOMParser().parseFromString(xmlStr, 'application/xml');
+            const getText = (node) => {
+                const ts = node.getElementsByTagNameNS('*', 't');
+                let s = '';
+                for (let i = 0; i < ts.length; i++) s += ts[i].textContent || '';
+                return s.trim();
+            };
+
+            const htmlParts = [];
+            const lines = [];
+            const body = xmlDoc.getElementsByTagNameNS('*', 'body')[0];
+            if (body) {
+                for (let i = 0; i < body.childNodes.length; i++) {
+                    const ch = body.childNodes[i];
+                    if (ch.localName === 'p') {
+                        const t = getText(ch);
+                        if (t) { htmlParts.push(`<p>${t}</p>`); lines.push(t); }
+                    } else if (ch.localName === 'tbl') {
+                        const rows = ch.getElementsByTagNameNS('*', 'tr');
+                        let tblHtml = '<table>';
+                        for (let r = 0; r < rows.length; r++) {
+                            const cells = rows[r].getElementsByTagNameNS('*', 'tc');
+                            const rowTxt = [];
+                            tblHtml += '<tr>';
+                            for (let c = 0; c < cells.length; c++) {
+                                const ps = cells[c].getElementsByTagNameNS('*', 'p');
+                                const pt = [];
+                                for (let p = 0; p < ps.length; p++) {
+                                    const val = getText(ps[p]);
+                                    if (val) pt.push(val);
+                                }
+                                const cellStr = pt.join(' ').trim();
+                                rowTxt.push(cellStr);
+                                tblHtml += `<td>${cellStr}</td>`;
+                            }
+                            tblHtml += '</tr>';
+                            if (rowTxt.some(Boolean)) lines.push(rowTxt.join(' | '));
+                        }
+                        tblHtml += '</table>';
+                        htmlParts.push(tblHtml);
+                    }
+                }
+            }
+
+            parseDocumentTextToForm(lines.join('\n'), htmlParts.join('\n'));
+            unlockAllFields();
+            showDiag('success', `Berhasil Impor DOCX: ${file.name}`, 'Struktur tabel & teks dokumen Word berhasil dimuat dan siap diedit.', buildSummaryList());
+            showToast(`Berhasil mengimpor DOCX "${file.name}"`);
+        }
+
+        // Ekstraktor PDF Bawaan Browser (FlateDecode + Text Operators Tj/TJ)
+        async function importNativePDF(file) {
+            const buf = await file.arrayBuffer();
+            const bytes = new Uint8Array(buf);
+            const latin = new TextDecoder('latin1').decode(bytes);
+            const chunks = [];
+
+            // 1. Dekompresi stream PDF (FlateDecode) jika DecompressionStream tersedia
+            if (typeof DecompressionStream !== 'undefined') {
+                let pos = 0;
+                while (pos < latin.length) {
+                    const sIdx = latin.indexOf('stream', pos);
+                    if (sIdx === -1) break;
+                    let dataStart = sIdx + 6;
+                    if (latin[dataStart] === '\r' && latin[dataStart + 1] === '\n') dataStart += 2;
+                    else if (latin[dataStart] === '\n' || latin[dataStart] === '\r') dataStart += 1;
+
+                    const eIdx = latin.indexOf('endstream', dataStart);
+                    if (eIdx === -1) break;
+
+                    let dataEnd = eIdx;
+                    if (latin[dataEnd - 1] === '\n') dataEnd--;
+                    if (latin[dataEnd - 1] === '\r') dataEnd--;
+
+                    const headerLookback = latin.substring(Math.max(0, sIdx - 250), sIdx);
+                    if (/\/FlateDecode/.test(headerLookback) && dataEnd > dataStart) {
+                        try {
+                            const ds = new DecompressionStream('deflate');
+                            const w = ds.writable.getWriter();
+                            w.write(bytes.subarray(dataStart, dataEnd));
+                            w.close();
+                            const decompBuf = await new Response(ds.readable).arrayBuffer();
+                            chunks.push(new TextDecoder('latin1').decode(decompBuf));
+                        } catch (e) {}
+                    }
+                    pos = eIdx + 9;
+                }
+            }
+
+            chunks.push(latin);
+            const combined = chunks.join('\n');
+            const extractedLines = [];
+
+            // Ekstrak teks dari operator BT ... ET
+            const btBlocks = combined.match(/BT[\s\S]*?ET/g) || [];
+            btBlocks.forEach(block => {
+                const lineParts = [];
+                const ops = block.match(/\((?:\\.|[^\\()])*\)\s*Tj|\[(?:[^\[\]]|\((?:\\.|[^\\()])*\))*\]\s*TJ/g) || [];
+                ops.forEach(op => {
+                    const strMatches = op.match(/\((?:\\.|[^\\()])*\)/g) || [];
+                    strMatches.forEach(sm => {
+                        const clean = sm.slice(1, -1)
+                            .replace(/\\n/g, ' ')
+                            .replace(/\\r/g, '')
+                            .replace(/\\t/g, ' ')
+                            .replace(/\\\(/g, '(')
+                            .replace(/\\\)/g, ')')
+                            .replace(/\\\\/g, '\\');
+                        if (clean.trim()) lineParts.push(clean);
+                    });
+                });
+                const joined = lineParts.join('').replace(/\s+/g, ' ').trim();
+                if (joined) extractedLines.push(joined);
+            });
+
+            const fullText = extractedLines.join('\n');
+            if (!fullText.trim()) {
+                unlockAllFields();
+                showDiag('warn', `PDF Hasil Scan Gambar: ${file.name}`, 'File PDF ini tidak memiliki lapisan teks (berupa gambar scan). Silakan ketik langsung pada form di bawah ini.');
+                showToast('PDF berupa hasil scan gambar. Silakan isi langsung di form.');
+                return;
+            }
+
+            parseDocumentTextToForm(fullText, null);
+            unlockAllFields();
+            showDiag('success', `Berhasil Impor PDF: ${file.name}`, 'Teks dari dokumen PDF berhasil diekstrak ke formulir dan siap diedit.', buildSummaryList());
+            showToast(`Berhasil mengimpor PDF "${file.name}"`);
+        }
+
+        async function importNativeDOC(file) {
+            const buf = await file.arrayBuffer();
+            const bytes = new Uint8Array(buf);
+            if (bytes[0] === 0x50 && bytes[1] === 0x4B) {
+                await importNativeDOCX(file);
+                return;
+            }
+            const text = new TextDecoder('utf-8', { fatal: false }).decode(bytes);
+            if (/<html|<table|<body/i.test(text)) {
+                importHTMLText(text, file.name);
+                return;
+            }
+            const ascii = new TextDecoder('windows-1252', { fatal: false }).decode(bytes);
+            const strs = (ascii.match(/[A-Za-z0-9\s.,:/()\-]{4,}/g) || []).join('\n');
+            parseDocumentTextToForm(strs, null);
+            unlockAllFields();
+            showDiag('warn', `Dokumen Word Lama (.doc): ${file.name}`, 'Teks dasar telah diekstrak. Harap periksa kembali setiap kolom isian.', buildSummaryList());
+        }
+
+        // Pemetaan Teks & Tabel HTML ke Kolom Formulir
+        function parseDocumentTextToForm(rawText, htmlContent) {
+            const lines = rawText.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+
+            const periodMatch = rawText.match(/PERIODE\s+[A-Z0-9\s\/\-]+20\d{2}/i);
+            if (periodMatch) document.getElementById('in-periode').value = periodMatch[0].trim();
+
+            const extractVal = (regexList) => {
+                for (const rx of regexList) {
+                    const m = rawText.match(rx);
+                    if (m && m[1] && m[1].trim()) return m[1].replace(/\|/g, '').trim();
+                }
+                return '';
+            };
+
+            const nama = extractVal([/Nama yang di\s*nilai\s*[:\-]\s*([^\n]+)/i]);
+            const pendidikan = extractVal([/Pendidikan\s*[:\-]\s*([^\n]+)/i]);
+            const jabatan = extractVal([/Jabatan\s*[:\-]\s*([^\n]+)/i]);
+            const unit = extractVal([/Unit\s*kerja\s*[:\-]\s*([^\n]+)/i]);
+
+            if (nama) document.getElementById('in-nama').value = nama;
+            if (pendidikan) document.getElementById('in-pendidikan').value = pendidikan;
+            if (jabatan) document.getElementById('in-jabatan').value = jabatan;
+            if (unit) document.getElementById('in-unit').value = unit;
+
+            // Jika tersedia HTML table (dari DOCX atau HTML), ekstrak baris tabel secara presisi
+            if (htmlContent) {
+                const doc = new DOMParser().parseFromString(htmlContent, 'text/html');
+                doc.querySelectorAll('tr').forEach(tr => {
+                    const cells = Array.from(tr.querySelectorAll('td, th')).map(td => td.textContent.replace(/\s+/g, ' ').trim());
+                    if (cells.length >= 3) {
+                        const rowText = cells.join(' ').toLowerCase();
+                        CRITERIA_LIST.forEach(item => {
+                            if (item.keywords.some(kw => rowText.includes(kw))) {
+                                const numCell = cells.find((c, i) => i > 0 && /^\d{1,3}([.,]\d+)?$/.test(c));
+                                if (numCell) document.getElementById(`in-angka-${item.id}`).value = numCell.replace(',', '.');
+                                if (cells.length >= 5 && cells[4]) document.getElementById(`in-ket-${item.id}`).value = cells[4];
+                            }
+                        });
+                    }
+                });
+            }
+
+            // Pemindaian berbasis baris teks untuk poin 1 - 10 & absensi
+            lines.forEach(line => {
+                const low = line.toLowerCase();
+                CRITERIA_LIST.forEach(item => {
+                    if (item.keywords.some(kw => low.includes(kw))) {
+                        const currentVal = document.getElementById(`in-angka-${item.id}`).value;
+                        if (!currentVal) {
+                            const nums = line.match(/\b(100|[1-9]?\d(?:[.,]\d+)?)\b/g);
+                            if (nums) {
+                                const candidate = nums.find(n => parseFloat(n.replace(',', '.')) !== item.id || nums.length === 1);
+                                if (candidate) document.getElementById(`in-angka-${item.id}`).value = candidate.replace(',', '.');
+                            }
+                        }
+                    }
+                });
+
+                if (/\ba\.\s*hadir\b/i.test(line)) {
+                    const m = line.match(/\b(\d+)\b/);
+                    if (m) document.getElementById('abs-hadir-angka').value = m[1];
+                }
+                if (/\bb\.\s*sakit\b/i.test(line)) {
+                    const m = line.match(/\b(\d+)\b/);
+                    if (m) document.getElementById('abs-sakit-angka').value = m[1];
+                }
+                if (/\bc\.\s*ijin\b/i.test(line)) {
+                    const m = line.match(/\b(\d+)\b/);
+                    if (m) document.getElementById('abs-ijin-angka').value = m[1];
+                }
+                if (/\bd\.\s*alpa\b/i.test(line)) {
+                    const m = line.match(/\b(\d+)\b/);
+                    if (m) document.getElementById('abs-alpa-angka').value = m[1];
+                }
+            });
+
+            const penilai = extractVal([/Nama Penilai\s*[:\-]\s*([^\n|]+)/i]);
+            if (penilai) document.getElementById('in-penilai-nama').value = penilai;
+
+            const mengetahuiBlock = rawText.match(/Mengetahui[\s\S]{0,220}/i);
+            if (mengetahuiBlock) {
+                const mNama = mengetahuiBlock[0].match(/Nama\s*[:\-]\s*([^\n|]+)/i);
+                const mNip = mengetahuiBlock[0].match(/Nip\s*[:\-]\s*([^\n|]+)/i);
+                if (mNama && mNama[1].trim()) document.getElementById('in-mengetahui-nama').value = mNama[1].trim();
+                if (mNip && mNip[1].trim()) document.getElementById('in-mengetahui-nip').value = mNip[1].trim();
+            }
+
+            syncForm();
+        }
+
+        function parseCSVText(csvText) {
+            const rows = csvText.split(/\r?\n/).filter(Boolean);
+            rows.forEach(r => {
+                const cols = r.split(/[,;]/).map(c => c.replace(/^"|"$/g, '').trim());
+                if (cols.length < 2) return;
+                const k = cols[0].toLowerCase();
+                if (k.includes('periode')) document.getElementById('in-periode').value = cols[1];
+                else if (k === 'nama' || k.includes('nama yang')) document.getElementById('in-nama').value = cols[1];
+                else if (k.includes('pendidikan')) document.getElementById('in-pendidikan').value = cols[1];
+                else if (k.includes('jabatan')) document.getElementById('in-jabatan').value = cols[1];
+                else if (k.includes('unit')) document.getElementById('in-unit').value = cols[1];
+                else {
+                    CRITERIA_LIST.forEach(item => {
+                        if (k === String(item.id) || item.keywords.some(kw => k.includes(kw))) {
+                            document.getElementById(`in-angka-${item.id}`).value = cols[1];
+                            if (cols[2]) document.getElementById(`in-ket-${item.id}`).value = cols[2];
+                        }
+                    });
+                }
+            });
+            syncForm();
+        }
+
+        /* ==========================================================================
+           7. KONTROL UI (DROPDOWN, MODAL, DIAGNOSTIK, MOBILE TABS, DRAG & DROP)
+           ========================================================================== */
+        function buildSummaryList() {
+            const list = [];
+            const nama = document.getElementById('in-nama').value.trim();
+            const unit = document.getElementById('in-unit').value.trim();
+            if (nama) list.push(`Nama Pegawai: <strong>${nama}</strong>`);
+            if (unit) list.push(`Unit Kerja: <strong>${unit}</strong>`);
+            let filled = 0;
+            CRITERIA_LIST.forEach(c => { if (document.getElementById(`in-angka-${c.id}`).value.trim() !== '') filled++; });
+            list.push(`Unsur Penilaian Terisi: <strong>${filled} dari 10 unsur</strong>`);
+            return list;
+        }
+
+        function showDiag(type, title, desc, list = []) {
+            const banner = document.getElementById('diag-banner');
+            const badge = document.getElementById('diag-badge');
+            const titleEl = document.getElementById('diag-title');
+            const descEl = document.getElementById('diag-desc');
+            const listEl = document.getElementById('diag-list');
+
+            banner.className = 'diag-banner show' + (type === 'warn' ? ' warn' : type === 'err' ? ' err' : '');
+            if (type === 'success') {
+                badge.style.background = '#d1fae5'; badge.style.color = '#065f46'; badge.textContent = 'SIAP DIEDIT';
+            } else if (type === 'warn') {
+                badge.style.background = '#fef3c7'; badge.style.color = '#92400e'; badge.textContent = 'PERHATIAN';
+            } else {
+                badge.style.background = '#ffe4e6'; badge.style.color = '#9f1239'; badge.textContent = 'GAGAL';
+            }
+            titleEl.textContent = title;
+            descEl.textContent = desc;
+
+            if (list.length > 0) {
+                listEl.innerHTML = list.map(i => `<div>• ${i}</div>`).join('');
+                listEl.style.display = 'block';
+            } else {
+                listEl.style.display = 'none';
+            }
+        }
+
+        function closeDiagBanner() {
+            document.getElementById('diag-banner').classList.remove('show');
+        }
+
+        function toggleExportDropdown() {
+            document.getElementById('export-dropdown-menu').classList.toggle('open');
+        }
+        function closeExportDropdown() {
+            document.getElementById('export-dropdown-menu').classList.remove('open');
+        }
+
+        document.addEventListener('click', function(e) {
+            const wrap = document.getElementById('export-dropdown-wrap');
+            if (wrap && !wrap.contains(e.target)) closeExportDropdown();
+        });
+
+        function openResetModal() { document.getElementById('reset-modal').classList.add('open'); }
+        function closeResetModal() { document.getElementById('reset-modal').classList.remove('open'); }
+
+        function confirmResetForm() {
+            localStorage.removeItem(STORAGE_KEY);
+            document.getElementById('in-periode').value = 'PERIODE JANUARI 2025 s/d 31 DESEMBER 2025';
+            ['in-nama', 'in-pendidikan', 'in-jabatan', 'in-unit',
+             'abs-hadir-angka', 'abs-hadir-sebutan', 'abs-hadir-ket',
+             'abs-sakit-angka', 'abs-sakit-sebutan', 'abs-sakit-ket',
+             'abs-ijin-angka', 'abs-ijin-sebutan', 'abs-ijin-ket',
+             'abs-alpa-angka', 'abs-alpa-sebutan', 'abs-alpa-ket',
+             'in-penilai-nama', 'in-rek-penilai', 'in-mengetahui-nama', 'in-mengetahui-nip', 'in-rek-mengetahui'
+            ].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+
+            CRITERIA_LIST.forEach(item => {
+                document.getElementById(`in-angka-${item.id}`).value = '';
+                document.getElementById(`in-ket-${item.id}`).value = '';
+            });
+
+            document.getElementById('doc-logo-img').style.display = 'none';
+            document.getElementById('doc-logo-svg').style.display = 'block';
+
+            closeDiagBanner();
+            closeResetModal();
+            syncForm();
+            showToast('Seluruh isian formulir telah dikosongkan');
+        }
+
+        function openPasteModal() {
+            document.getElementById('paste-textarea').value = '';
+            document.getElementById('paste-modal').classList.add('open');
+        }
+        function closePasteModal() {
+            document.getElementById('paste-modal').classList.remove('open');
+        }
+        function processPastedText() {
+            const txt = document.getElementById('paste-textarea').value.trim();
+            if (!txt) {
+                showToast('Tempelkan teks dokumen terlebih dahulu');
+                return;
+            }
+            parseDocumentTextToForm(txt, null);
+            unlockAllFields();
+            closePasteModal();
+            showDiag('success', 'Berhasil Memproses Teks Tempelan', 'Data berhasil dipetakan ke formulir dan siap diedit.', buildSummaryList());
+            showToast('Data berhasil diisi dari teks yang ditempel');
+        }
+
+        function switchMobileTab(tab) {
+            const editor = document.getElementById('panel-editor');
+            const preview = document.getElementById('panel-preview');
+            const btnIn = document.getElementById('tab-btn-input');
+            const btnPr = document.getElementById('tab-btn-preview');
+
+            if (window.innerWidth >= 1024) {
+                editor.classList.remove('hidden-panel');
+                preview.classList.remove('hidden-panel');
+                return;
+            }
+
+            if (tab === 'input') {
+                editor.classList.remove('hidden-panel');
+                preview.classList.add('hidden-panel');
+                btnIn.classList.add('active');
+                btnPr.classList.remove('active');
+            } else {
+                editor.classList.add('hidden-panel');
+                preview.classList.remove('hidden-panel');
+                btnPr.classList.add('active');
+                btnIn.classList.remove('active');
+            }
+        }
+
+        window.addEventListener('resize', () => {
+            if (window.innerWidth >= 1024) {
+                document.getElementById('panel-editor').classList.remove('hidden-panel');
+                document.getElementById('panel-preview').classList.remove('hidden-panel');
+            }
+        });
+
+        let toastTimer = null;
+        function showToast(msg) {
+            const box = document.getElementById('toast-box');
+            const txt = document.getElementById('toast-text');
+            txt.textContent = msg;
+            box.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => box.classList.remove('show'), 3200);
+        }
+
+        // Drag & Drop File Handler
+        let dragCounter = 0;
+        window.addEventListener('dragenter', e => {
+            if (e.dataTransfer && e.dataTransfer.types && e.dataTransfer.types.includes('Files')) {
+                e.preventDefault();
+                dragCounter++;
+                document.getElementById('drag-overlay').classList.add('open');
+            }
+        });
+        window.addEventListener('dragover', e => e.preventDefault());
+        window.addEventListener('dragleave', e => {
+            dragCounter--;
+            if (dragCounter <= 0) {
+                dragCounter = 0;
+                document.getElementById('drag-overlay').classList.remove('open');
+            }
+        });
+        window.addEventListener('drop', e => {
+            e.preventDefault();
+            dragCounter = 0;
+            document.getElementById('drag-overlay').classList.remove('open');
+            if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+                processImportedFile(e.dataTransfer.files[0]);
+            }
+        });
+
+        // Inisialisasi Aplikasi
+        window.addEventListener('DOMContentLoaded', () => {
+            renderCriteriaRows();
+            loadInitialState();
+            unlockAllFields();
+            if (window.innerWidth < 1024) switchMobileTab('input');
+        });
+    </script>
+</body>
+</html>
